@@ -1,0 +1,9 @@
+﻿*.vmdk
+*.vmx
+*.vmem
+*.vmsd
+*.nvram
+*.vmxf
+*.log
+*.flp
+*.scoreboard

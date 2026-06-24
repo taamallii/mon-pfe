@@ -1,0 +1,19 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install all required packages
+RUN apt update && \
+    apt install -y openssh-server sudo net-tools iputils-ping curl git cmake g++ make pkg-config \
+                   libjson-c-dev libwebsockets-dev && \
+    mkdir -p /var/run/sshd /root/ttyd && \
+    echo 'root:rootpass' | chpasswd && \
+    echo 'PermitRootLogin yes' >> /etc/ssh/sshd_config && \
+    echo 'PasswordAuthentication yes' >> /etc/ssh/sshd_config && \
+    git clone https://github.com/tsl0922/ttyd.git /root/ttyd && \
+    cd /root/ttyd && mkdir build && cd build && \
+    cmake .. && make && make install && \
+    rm -rf /root/ttyd
+
+# Run ttyd in writable mode from root directory
+CMD ["ttyd", "--writable", "-u", "0", "-g", "0", "-p", "7681", "-m", "1", "bash", "-li"]

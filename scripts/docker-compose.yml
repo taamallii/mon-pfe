@@ -1,0 +1,128 @@
+version: '3.9'
+
+x-device-base: &device_base
+  image: custom-device-base
+  build: .
+  privileged: true
+  tty: true
+  stdin_open: true
+  networks:
+    topo_net:
+  command: >
+    bash -c "/usr/sbin/sshd && ttyd --writable -u 0 -g 0 -p 7681 bash -li"
+
+services:
+  router0:
+    <<: *device_base
+    container_name: router0
+    ports:
+      - "2201:22"
+      - "7681:7681"
+    networks:
+      topo_net:
+        ipv4_address: 172.30.0.2
+    volumes:
+      - ./devices/router0/config.yml:/etc/config.yml
+
+  router1:
+    <<: *device_base
+    container_name: router1
+    ports:
+      - "2202:22"
+      - "7682:7681"
+    networks:
+      topo_net:
+        ipv4_address: 172.30.0.3
+    volumes:
+      - ./devices/router1/config.yml:/etc/config.yml
+
+  router2:
+    <<: *device_base
+    container_name: router2
+    ports:
+      - "2203:22"
+      - "7683:7681"
+    networks:
+      topo_net:
+        ipv4_address: 172.30.0.4
+    volumes:
+      - ./devices/router2/config.yml:/etc/config.yml
+
+  switch0:
+    <<: *device_base
+    container_name: switch0
+    ports:
+      - "2204:22"
+      - "7684:7681"
+    networks:
+      topo_net:
+        ipv4_address: 172.30.0.5
+    volumes:
+      - ./devices/switch0/config.yml:/etc/config.yml
+
+  switch1:
+    <<: *device_base
+    container_name: switch1
+    ports:
+      - "2205:22"
+      - "7685:7681"
+    networks:
+      topo_net:
+        ipv4_address: 172.30.0.6
+    volumes:
+      - ./devices/switch1/config.yml:/etc/config.yml
+
+  pc0:
+    <<: *device_base
+    container_name: pc0
+    ports:
+      - "2206:22"
+      - "7686:7681"
+    networks:
+      topo_net:
+        ipv4_address: 172.30.0.7
+    volumes:
+      - ./devices/pc0/config.yml:/etc/config.yml
+
+  pc1:
+    <<: *device_base
+    container_name: pc1
+    ports:
+      - "2207:22"
+      - "7687:7681"
+    networks:
+      topo_net:
+        ipv4_address: 172.30.0.8
+    volumes:
+      - ./devices/pc1/config.yml:/etc/config.yml
+
+  pc2:
+    <<: *device_base
+    container_name: pc2
+    ports:
+      - "2208:22"
+      - "7688:7681"
+    networks:
+      topo_net:
+        ipv4_address: 172.30.0.9
+    volumes:
+      - ./devices/pc2/config.yml:/etc/config.yml
+
+  pc3:
+    <<: *device_base
+    container_name: pc3
+    ports:
+      - "2209:22"
+      - "7689:7681"
+    networks:
+      topo_net:
+        ipv4_address: 172.30.0.10
+    volumes:
+      - ./devices/pc3/config.yml:/etc/config.yml
+
+networks:
+  topo_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/16
